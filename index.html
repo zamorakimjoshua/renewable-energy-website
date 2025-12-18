@@ -133,9 +133,178 @@
         font-size: 1rem;
       }
     }
+  
+    html { scroll-behavior: smooth; }
+
+    .highlight {
+      background: #f0fdf4;
+      padding: 12px 16px;
+      border-left: 4px solid #10b981;
+      margin: 20px 0;
+      font-size: 1.05rem;
+    }
+
+    #backToTop {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #10b981;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    #backToTop:hover {
+      background: #059669;
+    }
+  
+    /* Reading progress bar */
+    #progressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      background: #10b981;
+      width: 0%;
+      z-index: 200;
+    }
+
+    /* Dark mode styles */
+    body.dark {
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+
+    body.dark header,
+    body.dark footer {
+      background: linear-gradient(135deg, #020617, #064e3b);
+    }
+
+    body.dark nav {
+      background: #020617;
+    }
+
+    body.dark h2 {
+      color: #6ee7b7;
+    }
+
+    body.dark section {
+      border-color: #334155;
+    }
+
+    .controls {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .controls button {
+      background: #10b981;
+      border: none;
+      color: #fff;
+      padding: 10px 15px;
+      margin: 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .controls button:hover {
+      background: #059669;
+    }
+
+    details {
+      margin-top: 15px;
+      font-size: 1.05rem;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #0f766e;
+    }
+
+    body.dark details summary {
+      color: #6ee7b7;
+    }
+  
+    /* Table styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 1rem;
+    }
+
+    table th, table td {
+      border: 1px solid #d1d5db;
+      padding: 10px;
+      text-align: left;
+    }
+
+    table th {
+      background: #10b981;
+      color: #fff;
+    }
+
+    body.dark table th {
+      background: #065f46;
+    }
+
+    /* Timeline */
+    .timeline {
+      border-left: 4px solid #10b981;
+      padding-left: 20px;
+      margin: 30px 0;
+    }
+
+    .timeline-item {
+      margin-bottom: 20px;
+    }
+
+    .timeline-item span {
+      font-weight: bold;
+      color: #0f766e;
+    }
+
+    body.dark .timeline-item span {
+      color: #6ee7b7;
+    }
+
+    /* Quiz */
+    .quiz {
+      background: #ecfdf5;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+    }
+
+    body.dark .quiz {
+      background: #022c22;
+    }
+
+    .quiz button {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border: none;
+      background: #10b981;
+      color: #fff;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .quiz button:hover {
+      background: #059669;
+    }
   </style>
 </head>
 <body>
+<div id="progressBar"></div>
 
 <header>
   <h1>Renewable Energy and Society</h1>
@@ -143,6 +312,10 @@
 </header>
 
 <nav>
+<div class="controls">
+  <button onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
+  <button onclick="window.print()">🖨️ Print Brochure</button>
+</div>
   <a href="#overview">Overview</a>
   <a href="#debate">Debate</a>
   <a href="#history">History</a>
@@ -153,8 +326,12 @@
 <main>
 
 <section id="overview">
+<details>
+<summary>Click to learn why renewable energy is a global priority</summary>
+  <div class="highlight"><strong>Why this matters:</strong> Energy choices today directly affect climate change, economic stability, and future generations.</div>
   <h2>Overview of the Issue</h2>
   <p>Renewable energy, including solar, wind, hydro, and geothermal power, is transforming how societies produce and consume energy. Its adoption addresses climate change, reduces pollution, and promotes sustainable development. While renewable energy offers many benefits, challenges such as infrastructure costs, intermittent supply, and technology adoption remain significant.</p>
+</details>
 </section>
 
 <section id="debate">
@@ -164,18 +341,36 @@
 </section>
 
 <section id="history">
+  <div class="timeline">
+    <div class="timeline-item"><span>1800s:</span> Early use of watermills and windmills.</div>
+    <div class="timeline-item"><span>1970s:</span> Oil crisis increases interest in renewable energy.</div>
+    <div class="timeline-item"><span>2000s:</span> Rapid growth of solar and wind technology.</div>
+    <div class="timeline-item"><span>Today:</span> Renewables play a key role in climate strategies.</div>
+  </div>
   <h2>Historical Development</h2>
   <p>Renewable energy has a long history, from early watermills and windmills to modern solar panels and wind turbines. Technological advancements over the last century, including improvements in efficiency and storage, have accelerated its adoption globally.</p>
   <p>Past energy revolutions, such as the Industrial Revolution and the shift to fossil fuels, provide context for understanding current challenges and opportunities in renewable energy.</p>
 </section>
 
 <section id="impact">
+  <table>
+    <tr><th>Aspect</th><th>Impact of Renewable Energy</th></tr>
+    <tr><td>Economic</td><td>Creates green jobs and reduces fuel imports</td></tr>
+    <tr><td>Environmental</td><td>Reduces pollution and carbon emissions</td></tr>
+    <tr><td>Social</td><td>Improves energy access and public health</td></tr>
+    <tr><td>Political</td><td>Influences energy policies and international agreements</td></tr>
+  </table>
+  <div class="highlight"><strong>Key Insight:</strong> Renewable energy impacts jobs, culture, and politics differently across regions of the world.</div>
   <h2>Impact on Society</h2>
   <p>Renewable energy affects economics, culture, geography, and politics. Developed nations often lead in technology adoption, while developing nations face resource and infrastructure challenges. Cultural values influence acceptance, and political policies shape funding, regulation, and research priorities.</p>
   <p>Its effects include local employment in renewable projects, national energy security, and global contributions to climate goals and sustainable development.</p>
 </section>
 
 <section id="solutions">
+  <div class="quiz">
+    <strong>Quick Check:</strong> Why is renewable energy important?
+    <br><button onclick="alert('Correct! Renewable energy reduces emissions and supports sustainability.')">Because it supports sustainability</button>
+  </div>
   <h2>Proposed Solutions</h2>
   <p>To promote renewable energy, governments and organizations should provide incentives, invest in research, and improve grid infrastructure. Education and public awareness campaigns help societies adapt to clean energy technologies. Collaborative international policies are essential to achieve sustainable energy goals worldwide.</p>
 </section>
@@ -186,6 +381,41 @@
   <p>Student Project | Science, Technology, and Society</p>
   <p>Developed using HTML and deployed online via Netlify</p>
 </footer>
+
+<script>
+  // Back-to-top button already added earlier
+
+  // Reading progress bar
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    document.getElementById('progressBar').style.width = scrolled + '%';
+  });
+
+  // Dark mode toggle
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark');
+  }
+</script>
+
+<button id="backToTop" title="Back to top">↑</button>
+
+<script>
+  const btn = document.getElementById('backToTop');
+
+  window.onscroll = function () {
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+      btn.style.display = 'block';
+    } else {
+      btn.style.display = 'none';
+    }
+  };
+
+  btn.onclick = function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+</script>
 
 </body>
 </html>
